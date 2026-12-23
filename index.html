@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Camera Drones</title>
+<meta name="claude:search" content="A black and white camera drone website with a 3D drone that flies, turns and comes apart as you scroll. Browse drones, technology, applications and accessories, or draft an inquiry.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font:400 17px/1.6 Inter,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(44px,6vw,104px)}h2{font-size:clamp(38px,5.4vw,76px)}h3{font-size:28px}p{max-width:44ch;text-wrap:pretty}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;gap:28px;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 4vw 16px;font-size:14px;transition:.4s}
+header.solid{background:#111}
+.logo{font:700 20px 'Space Grotesk';margin-right:16px;text-transform:uppercase}
+nav{display:flex;gap:24px}.dd{position:relative}
+.dd div{display:none;position:absolute;top:100%;left:-14px;background:#111;color:#fff;border:1px solid #262626;padding:8px 14px;white-space:nowrap}
+.dd:hover div,.dd:focus-within div{display:block}.dd div a{display:block;padding:5px 0}
+a.on{border-bottom:1px solid}
+.btn{display:inline-block;border:1px solid currentColor;padding:12px 22px;font:500 14px Inter;background:none;color:inherit;cursor:pointer;transition:transform .2s,background .3s}
+.btn.fill{background:#fff;color:#000;border-color:#fff}.light .btn.fill{background:#000;color:#fff;border-color:#000}
+#menu{display:none}@media(min-width:861px){section>h2{max-width:46vw}.right>.big{width:50vw}}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;filter:grayscale(1);transition:opacity .8s}
+section{min-height:100vh;padding:120px 6vw 70px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;position:relative}
+.light{background:#f5f5f5;color:#000}.right{align-items:flex-end}.center{align-items:center;text-align:center;justify-content:flex-end}
+.grid{background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:80px 80px}
+.line{display:block;overflow:hidden;padding-bottom:.08em}.line span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.15,1)}
+.go .line span{transform:none}
+.r{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.15,1)}.in .r{opacity:1;transform:none}
+ul{list-style:none;width:min(440px,100%)}li{border-top:1px solid #8886;padding:11px 0}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(56vw,100%);border-block:1px solid #444}
+.rail a{flex:0 0 72%;scroll-snap-align:start;padding:34px 30px 34px 0;transition:.4s}.rail a:hover{padding-left:16px}
+.radar{position:absolute;right:8vw;top:50%;width:min(46vw,80vh);aspect-ratio:1;translate:0 -50%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 11%,#fff3 11.2% 11.4%)}
+.radar:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff4,transparent 25%);animation:spin 4s linear infinite}@keyframes spin{to{rotate:1turn}}
+.mono{font:500 13px 'IBM Plex Mono';color:#808080}
+.big{width:100%}.big a{display:block;border-top:1px solid #8886;padding:14px 0;font:700 clamp(28px,4.6vw,64px) 'Space Grotesk';transition:padding .4s}.big a:hover{padding-left:20px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #808080;background:transparent;color:inherit;font:inherit}
+form{display:grid;gap:14px;width:min(560px,100%)}label{font-size:14px}
+footer{padding:70px 6vw calc(30px + env(safe-area-inset-bottom,0px));background:#000;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;font-size:14px;border-top:1px solid #444}footer a{display:block}
+@media(max-width:860px){#menu{display:block}header{gap:12px}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#111;color:#fff;padding:20px 4vw;flex-direction:column;max-height:75vh;overflow:auto}nav.open{display:flex}.dd div{display:block;position:static;border:0}header>.btn:not(#menu){display:none}
+section,.right,.center{justify-content:flex-end;align-items:flex-start;text-align:left}.rail{width:100%}.radar{width:90vw;right:5vw;top:30%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#m section>*:not(.radar){position:relative;z-index:25}footer{position:relative;z-index:25}
+.story{height:500vh;padding:0;display:block}#m section>.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.pin>h2{position:absolute;top:84px;left:6vw;font-size:clamp(30px,4vw,56px)}
+#trk{position:absolute;top:calc(92px + 9vh);left:0;display:flex}#trk>div{width:100vw;flex:none;padding:0 6vw}
+#ov,#ov svg{position:absolute;inset:0;width:100%;height:100%}#ov{opacity:0;transition:opacity .3s;pointer-events:none}line{stroke:#000}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;background:#fff;border:1px solid #000;padding:4px 9px;font:500 13px 'IBM Plex Mono'}.tag.on{background:#000;color:#fff}
+@media(min-width:861px){#m section:not(.center)>*:not(.radar):not(.pin){max-width:40vw}}
+@media(max-width:860px){#m section:not(.story){padding-top:48vh}.tag{font-size:10px;padding:3px 5px}}
+header>.btn:not(#menu){margin-left:auto;border-radius:40px;background:#111;color:#fff;border-color:#555}#menu{margin-left:auto}nav>a,.dd>a{opacity:.7}nav>a:hover,.dd>a:hover{opacity:1}
+#m section.hero{justify-content:flex-start;align-items:center;text-align:center;gap:18px;padding:calc(80px + 9vh) 5vw 0;overflow:hidden}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(90deg,#fff2 1px,transparent 1px) 50% 0/72px 100%,linear-gradient(#fff2 1px,transparent 1px) 0 100%/100% 52px;transform-origin:50% 100%;transform:perspective(520px) rotateX(-46deg);-webkit-mask-image:linear-gradient(#000 20%,transparent 95%);mask-image:linear-gradient(#000 20%,transparent 95%)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:radial-gradient(ellipse 55% 75% at 50% 80%,#333,transparent),linear-gradient(transparent,#161616 60%,#070707)}
+.hero h1{font-size:clamp(18px,5vw,84px);font-weight:600;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}.hero .line{display:inline-block;vertical-align:top}.hero .line+.line{margin-left:.26em}
+.hero .line span{background:linear-gradient(90deg,#8a8a8a,#fff 35%,#fff 75%,#bbb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:15px;color:#9a9a9a;max-width:620px;text-wrap:balance}.hero .btn{border-radius:40px;padding:13px 28px;border-color:#666}.hero .btn.fill{background:linear-gradient(#f5f5f5,#999);color:#111}
+.pill{border:1px solid #444;border-radius:40px;padding:3px 14px;font:500 12px 'IBM Plex Mono';background:#111}#m .hero .mono{position:absolute;right:4vw;bottom:24px}
+</style></head><body>
+<header id="hd"><a class="logo" href="#home">Camera Drones</a><nav id="nav"></nav><a class="btn" href="#contact">Contact us</a><button class="btn" id="menu">Menu</button></header>
+<canvas id="c"></canvas><main id="m"></main>
+<footer><div><h3>Camera Drones</h3><p>Advanced aerial imaging and professional drone solutions.</p></div><div id="fl"></div>
+<div><a href="tel:1234567890">123-456-7890</a><a href="mailto:info@samplemail.com">info@samplemail.com</a>123 Address Here, Suite A, City Name, State 12345</div>
+<div><button class="btn" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</button><p class="mono">© 2026 Camera Drones<br>3D model: <a href="https://sketchfab.com/3d-models/dji-3-mini-pro-a67e84ebcec145818e122cdf40705fb0" target="_blank">“DJI 3 mini Pro” by wishmaster88</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>, compressed and animated</p></div></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+// slug|title|description, first entry of each group is the parent page
+const G=[
+['drones|All drones|A camera drone for every kind of flight, from travel footage to site surveys.','cinematic|Cinematic drones|Smooth motion and rich tonal range for film, commercial and story work.','professional|Professional drones|Dependable aircraft for working photographers and production crews.','compact|Compact drones|Light, foldable aircraft that travel easily and launch quickly.','enterprise|Enterprise drones|Platforms for inspection, mapping and repeatable field operations.'],
+['technology|Technology|The systems that keep the picture steady and the flight under control.','camera|Camera systems|Sensors and optics built for detailed stills and cinematic video.','flight|Flight intelligence|Assisted navigation, subject tracking and automated return-to-home.','stabilization|Stabilization technology|A three-axis gimbal counters tilt, roll and pan while you fly.','obstacle|Obstacle detection|Vision sensors watch the surroundings and help you avoid collisions.','transmission|Transmission systems|A live view and control link between aircraft and pilot.'],
+['applications|Applications|One perspective, many kinds of work.','photography|Aerial photography|Landscapes, property and events seen from a new height.','cinematography|Cinematography|Establishing shots, reveals and tracking moves without a crane.','mapping|Mapping and surveying|Overlapping imagery that becomes maps and site models.','construction|Construction and inspection|Progress records and close views of hard-to-reach structures.','agriculture|Agriculture|Field-wide views that help you spot uneven growth early.'],
+['accessories|Accessories|Power, control and protection for longer days in the field. Check compatibility with your model before ordering.','batteries|Batteries|Spare flight batteries matched to your aircraft.','controllers|Remote controllers|Precise sticks and a clear live view.','filters|Camera filters|Neutral density and polarising filters for exposure and glare.','charging|Charging systems|Chargers and hubs that ready several batteries.','cases|Drone accessories|Protective cases, spare propellers and landing pads.'],
+['about|Our vision from above|We help people see their subjects, sites and stories from the air.','company|Our company|Camera Drones focuses on aerial imaging equipment and guidance.','vision|Our vision|Make a confident aerial perspective available to every creator and crew.','expertise|Our expertise|Matching aircraft, cameras and accessories to the job you need done.'],
+['contact|Let’s start a conversation|Call, write or send us the details of your project.','inquiry|Product inquiry|Tell us which drone or accessory you are considering.','consultation|Request a consultation|Describe your project and we will help you choose.']];
+const N=['Drones','Technology','Applications','Accessories','About us','Contact'];
+const a=(h,t,c='')=>`<a href="#${h}" class="${c}">${t}</a>`,P=s=>s.split('|');
+nav.innerHTML=a('home','Home')+G.map((g,i)=>`<span class="dd">${a(P(g[0])[0],N[i])}<div>${g.map((s,j)=>a(P(s)[0],j||i==0||i==5?(i==5&&!j?'Contact information':P(s)[1]):'Overview')).join('')}</div></span>`).join('');
+fl.innerHTML=a('home','Home')+G.map((g,i)=>a(P(g[0])[0],N[i])).join('');
+const h1=(x,y)=>`<h1><span class="line"><span>${x}</span></span><span class="line"><span>${y}</span></span></h1>`;
+const sec=(c,t,p,x='')=>`<section class="${c}"><h2 class="r">${t}</h2><p class="r">${p}</p>${x}</section>`;
+const ul=s=>`<ul class="r">${P(s).map(i=>`<li>${i}</li>`).join('')}</ul>`;
+const cta=(h,t,c='fill')=>a(h,t,'btn '+c);
+const list=g=>`<div class="big">${g.slice(1).map(s=>a(P(s)[0],P(s)[1])).join('')}</div>`;
+const Q=['Camera and gimbal|A three-axis gimbal holds the camera steady.','Propeller system|Four pairs of blades provide lift and control.','Drone arms|The arms carry the motors out from the body.','Battery bay|The flight battery sits toward the rear of the body.','Obstacle sensors|Front-facing vision sensors watch the path ahead.','Flight controller|Housed inside the body, it keeps the aircraft balanced.'];
+const story=()=>`<section class="light story"><div class="pin"><h2>Designed to perform.</h2><div id="trk">${Q.map(q=>`<div><h3>${P(q)[0]}</h3><p>${P(q)[1]}</p></div>`).join('')}</div><div id="ov"><svg>${'<line/>'.repeat(6)}</svg>${Q.map(q=>`<span class="tag">${P(q)[0]}</span>`).join('')}</div></div></section>`;
+const home=()=>`<section class="hero center"><span class="pill">Camera Drones</span>${h1('Elevate your','perspective.')}<p>Experience the future of aerial imaging with advanced camera drones engineered for precision, performance, and cinematic excellence.</p><div>${cta('drones','Explore drones')} ${cta('technology','Discover technology','')}</div><span class="mono">Scroll to take off ↓</span></section>`
++sec('light right','Beyond the ground.','Camera Drones is committed to advanced aerial imaging: steady cameras, assisted flight and equipment chosen for the work in front of you.')
++sec('','Explore our drone collection.','Four categories. Swipe sideways and choose one.',`<div class="rail r">${G[0].slice(1).map(s=>`<a href="#${P(s)[0]}"><h3>${P(s)[1]}</h3><p>${P(s)[2]}</p><u>Explore product</u></a>`).join('')}</div>`)
++sec('grid','Precision in every frame.','Move close to the camera and gimbal.',ul('High-resolution aerial imaging|Advanced camera sensor|Three-axis gimbal stabilization|Cinematic video capture|Low-light imaging|Intelligent camera tracking'))
++`<section class="grid"><div class="radar"></div><h2 class="r">Engineered for intelligent flight.</h2>${ul('Intelligent flight control|Obstacle detection|GPS-assisted navigation|Flight stabilization|Automated return-to-home|Subject tracking')}<span class="mono" id="xy"></span></section>`
++story()
++sec('right','One perspective. Endless possibilities.','Pick the work you do.',list(G[2]).replace('class="big"','class="big" style="max-width:720px"'))
++sec('','Performance without compromise.','Six things that decide how a flight feels.',ul('Flight performance|Camera quality|Intelligent navigation|Transmission technology|Battery efficiency|Wind stability'))
++sec('light right','Built for professionals.','What you can expect from us.',ul('Advanced drone technology|Professional imaging solutions|Precision engineering|Reliable equipment|Expert guidance|Customer support'))
++`<section class="center"><h2 class="r">Ready to take flight?</h2><p class="r">Discover the right camera drone for your creative vision, professional requirements, and aerial imaging projects.</p><div>${cta('drones','Explore drones')} ${cta('contact','Contact our team','')}</div></section>`;
+function page(id){
+ let i=G.findIndex(g=>g.some(s=>P(s)[0]==id)),g=G[i],s=g.find(s=>P(s)[0]==id),[,t,d]=P(s),top=s==g[0];
+ let h=`<section class="grid"><h1 style="max-width:11ch;font-size:clamp(42px,6vw,88px)">${t}</h1><p>${d}</p>${cta(i==5?'consultation':'inquiry','Ask about this')}</section>`;
+ if(i==5)return h+`<section class="light"><h2>Send an inquiry</h2><form id="f"><label>Full name *<input name="Name" required></label><label>Email address *<input name="Email" type="email" required></label><label>Phone number<input name="Phone" type="tel"></label><label>Company<input name="Company"></label><label>Inquiry type<select name="Type"><option>Product inquiry</option><option>Consultation</option><option>Support</option></select></label><label>Drone of interest<select name="Drone">${G[0].map(s=>`<option>${P(s)[1]}</option>`).join('')}</select></label><label>Message *<textarea name="Message" rows="4" required></textarea></label><button class="btn fill">Prepare email</button><p id="st" role="status"></p></form></section>`;
+ if(top&&i<4)h+=`<section class="light"><h2>Browse ${N[i].toLowerCase()}</h2><input type="search" id="q" placeholder="Search ${N[i].toLowerCase()}" aria-label="Search">${list(g)}</section>`;
+ else h+=`<section class="light"><h2>${i==4?'What guides us':'In practice'}</h2>${ul(['Stable, detailed imaging|Assisted flight features|Folding, portable or field-ready designs','Clearer footage|More predictable control|Better awareness in the air','Plan the flight and check local rules|Capture consistent imagery|Review and deliver your results','Confirm compatibility with your model|Inspect before each flight|Store dry and protected','Honest guidance|Precision and reliability|Continued innovation'][i]).replace(' r"','"')}${cta('consultation','Request a consultation')}</section>`;
+ return h}
+function route(){const id=location.hash.slice(1),ok=G.some(g=>g.some(s=>P(s)[0]==id));
+ m.innerHTML=ok?page(id):home();nav.className='';scrollTo(0,0);
+ document.querySelectorAll('nav a').forEach(e=>e.classList.toggle('on',e.hash=='#'+(ok?id:'home')));
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+ m.querySelectorAll('section').forEach(s=>io.observe(s));setTimeout(()=>m.firstChild.classList.add('go'),60);
+ if(window.q)q.oninput=()=>m.querySelectorAll('.big a').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(q.value.toLowerCase()));
+ if(window.f)f.onsubmit=e=>{e.preventDefault();const body=[...new FormData(f)].map(x=>x.join(': ')).join('\n');
+  st.innerHTML=`Not sent yet. <a href="mailto:info@samplemail.com?subject=Drone%20inquiry&body=${encodeURIComponent(body)}"><u>Open it in your email app</u></a> and press send.`}}
+addEventListener('hashchange',route);route();
+menu.onclick=()=>nav.classList.toggle('open');
+const theme=()=>{let l=[...m.children].find(s=>{const r=s.getBoundingClientRect();return r.top<40&&r.bottom>40})?.classList.contains('light');hd.classList.toggle('solid',scrollY>30);hd.style.background=scrollY>30&&l?'#fff':'';hd.style.color=l?'#000':''};
+addEventListener('scroll',theme,{passive:true});
+</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;
+const S=new T.Scene,C=new T.PerspectiveCamera(30,1,.1,100);C.position.z=10;
+S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const L=new T.DirectionalLight(0xffffff,3);L.position.set(3,5,6);const L2=new T.DirectionalLight(0xffffff,2.5);L2.position.set(-5,2,-4);S.add(L,L2);
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};addEventListener('resize',size);size();
+const flight=new T.Group,tilt=new T.Group;flight.add(tilt);S.add(flight);
+const props=[],parts=[],pins=[];let ready=false;
+new GLTFLoader().load('drone.glb',g=>{
+ const model=g.scene,holder=new T.Group,turn=new T.Group;turn.add(model);turn.rotation.y=.49;holder.add(turn);
+ let box=new T.Box3().setFromObject(holder),v=box.getSize(new T.Vector3);
+ const k=1/Math.max(v.x,v.z);holder.scale.setScalar(k);holder.position.copy(box.getCenter(new T.Vector3)).multiplyScalar(-k);
+ holder.updateMatrixWorld(true);
+ flight.position.set(0,0,0);flight.rotation.set(0,0,0);flight.scale.setScalar(1);S.updateMatrixWorld(true);
+ const meshes=[];model.traverse(o=>o.isMesh&&meshes.push(o));
+ const mid=o=>new T.Box3().setFromObject(o).getCenter(new T.Vector3);
+ // the eight blades, identified by triangle count, spin in pairs about their shared hub
+ const blades=meshes.filter(o=>[2067,1803].includes((o.geometry.index||o.geometry.attributes.position).count/3));
+ while(blades.length>1){const b=blades.shift(),p=mid(b);blades.sort((x,y)=>mid(x).distanceTo(p)-mid(y).distanceTo(p));
+  const d=blades.shift(),hub=new T.Group;hub.position.copy(p.add(mid(d)).multiplyScalar(.5));S.add(hub);hub.updateMatrixWorld();hub.attach(b);hub.attach(d);holder.updateMatrixWorld();
+  const w=new T.Group;w.position.copy(hub.position);hub.position.set(0,0,0);w.add(hub);tilt.add(w);props.push(hub);parts.push({o:w,at:w.position.clone(),d:w.position.clone().multiplyScalar(.7).setY(.3)})}
+ tilt.add(holder);S.updateMatrixWorld(true);
+ meshes.forEach(o=>{if(!model.getObjectById(o.id))return;const p=mid(o),q=p.clone().add(p.clone().multiply(new T.Vector3(.8,2.4,.8)));
+  parts.push({o,at:o.position.clone(),d:o.parent.worldToLocal(q).sub(o.parent.worldToLocal(p.clone()))})});
+
+ [[-.028,.023,.039],0,[.1,.04,-.04],[.033,.055,-.08],[-.022,.046,.03],[.012,.05,-.035]].forEach(c0=>{const o=new T.Object3D;let d;
+  if(c0){o.position.copy(model.localToWorld(new T.Vector3(...c0)));tilt.worldToLocal(o.position);d=o.position.clone().multiply(new T.Vector3(.8,2.4,.8))}
+  else{const w=props[0].parent;o.position.copy(w.position);d=o.position.clone().multiplyScalar(.7).setY(.3)}
+  tilt.add(o);pins.push(o);parts.push({o,at:o.position.clone(),d})});
+ ready=true});
+// per home section: x, y (-1..1), size, yaw, pitch (degrees), explode
+const D=[[0,-.62,1.55,0,2,0],[-.5,0,1,0,6,0],[.5,0,1,55,14,0],[.52,.02,1.15,-8,2,0],[.5,0,1,140,24,0],[.5,-.28,.62,200,22,0],[-.5,0,1,660,10,0],[.5,0,1,755,16,0],[-.5,0,1,695,10,0],[0,.36,.8,720,14,0]];
+const V=new T.Vector3,sm=(v,a,b)=>{const x=Math.max(0,Math.min(1,(v-a)/(b-a)));return x*x*(3-2*x)};
+const cur=[.9,.6,.3,-160,30,0];let mx=0,my=0,last=performance.now(),spin=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2});
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.05),t=still?0:now/1000;last=now;
+ const s=m.children,isHome=s.length>5;let i=0;while(i<s.length-1&&s[i+1].offsetTop<=scrollY)i++;
+ let A=[.5,0,1,-35,14,0],B=A,e=0,dive=0,p=0,pinned=false;
+ if(isHome){A=D[i];B=D[Math.min(i+1,9)];let f=(scrollY-s[i].offsetTop)/s[i].offsetHeight;
+  if(i==5){const run=s[5].offsetHeight-innerHeight,y=scrollY-s[5].offsetTop;p=Math.min(1,y/run);pinned=y<=run;f=(y-run)/innerHeight;
+   A=[.5-p,-.28,.62,200+360*p,22,.8*sm(p,.04,.2)*(1-sm(p,.86,1))]}e=ease(Math.max(0,Math.min(1,(f-.12)/.76)));dive=Math.sin(e*Math.PI)*-.18}
+ const tg=A.map((a,j)=>a+(B[j]-a)*e);
+ if(innerWidth<860){tg[0]*=i==5&&isHome?.24:0;tg[1]=isHome&&i==5?-.3:.46;tg[2]=Math.min(tg[2],1.1)}
+ // banner: sit the drone just under the buttons, whatever the screen height
+ if(isHome&&!i){const d=m.querySelector('.hero>div'),small=innerWidth<860,th=Math.tan(Math.PI/12)*10,tw=th*C.aspect,w=small?Math.min(tw*1.35,th*.9)*1.1:Math.min(tw*.82,th*1.5)*1.55,y=1-2*(d.offsetTop+d.offsetHeight+12)/innerHeight-w*.15/th;tg[1]=y+((small?.46:B[1])-y)*e}
+ const k=1-Math.exp(-dt*3.2),px=cur[0];tg.forEach((v,j)=>cur[j]+=(v-cur[j])*k);
+ const hh=Math.tan(Math.PI/12)*10,hw=hh*C.aspect,sc=(innerWidth<860?Math.min(hw*1.35,hh*.9):Math.min(hw*.82,hh*1.5))*cur[2];
+ flight.position.set(cur[0]*hw+mx*.12,(cur[1]+dive+(still?0:Math.sin(t*2.1)*.025))*hh+my*.08,0);flight.scale.setScalar(sc);
+ flight.rotation.set(cur[4]*Math.PI/180-my*.08,(cur[3]+mx*14)*Math.PI/180,Math.max(-.4,Math.min(.4,(cur[0]-px)/dt*.3||0)),'XYZ');
+ const landing=isHome&&i>=9;spin+=((still?0:landing?5:28)-spin)*k*.5;props.forEach((p,j)=>p.rotation.y+=spin*dt*(j%2?1:-1));
+ parts.forEach(p=>p.o.position.copy(p.at).addScaledVector(p.d,cur[5]));
+ c.style.opacity=ready&&!(!isHome&&scrollY>innerHeight*.6)&&scrollY<m.offsetHeight-innerHeight*.6?1:0;
+ if(window.xy)xy.textContent=`Simulated position  x ${cur[0].toFixed(2)}  y ${cur[1].toFixed(2)}  heading ${Math.round((cur[3]%360+360)%360)}°`;
+ const dim=isHome&&!i?1-e:0;c.style.filter=`grayscale(1) brightness(${1-.4*dim}) contrast(${1+.15*dim})`;
+ if(ready)R.render(S,C);
+ if(window.trk)labels(p,pinned&&ready)}
+function labels(p,show){const W=innerWidth,H=innerHeight;p=Math.max(0,p);
+ trk.style.transform=`translateX(${-p*500}vw)`;ov.style.opacity=show?1:0;if(!show)return;
+ const tags=ov.querySelectorAll('.tag'),ln=ov.querySelectorAll('line'),gap=Math.min(230,W*.32);
+ const pts=pins.map((o,n)=>{o.getWorldPosition(V).project(C);return{n,x:(V.x+1)/2*W,y:(1-V.y)/2*H}}).sort((a,b)=>a.y-b.y);
+ const cx=Math.max(gap+65,Math.min(W-gap-65,(flight.position.clone().project(C).x+1)/2*W));
+ [pts.slice(0,3),pts.slice(3)].forEach((row,r)=>row.sort((a,b)=>a.x-b.x).forEach((q,j)=>{const x=cx+(j-1)*gap,y=H*(r?.92:.4),t=tags[q.n];
+  t.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;t.classList.toggle('on',q.n==Math.round(p*5));
+  Object.entries({x1:x,y1:y+(r?-14:14),x2:q.x,y2:q.y}).forEach(([k,v])=>ln[q.n].setAttribute(k,v))}))}
+requestAnimationFrame(loop);
+</script></body></html>
